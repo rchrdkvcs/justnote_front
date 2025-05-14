@@ -1,8 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { routes } from '../../../app.routes';
+import { Router, RouterLink } from '@angular/router';
+import { AddNoteBtnComponent } from '../add-note-btn/add-note-btn.component';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [],
+  imports: [AddNoteBtnComponent, AddNoteBtnComponent, RouterLink],
   templateUrl: './sidebar.component.html',
 })
 export class SidebarComponent {
@@ -13,6 +16,12 @@ export class SidebarComponent {
   }>();
 
   draggedNote: any = null;
+
+  constructor(private router: Router) {}
+
+  isNoteDetailPage(): boolean {
+    return this.router.url.match(/^\/notes\/[^\/]+$/) !== null;
+  }
 
   onDragStart(note: any): void {
     this.draggedNote = note;
@@ -53,4 +62,6 @@ export class SidebarComponent {
       (subNote: any) => subNote.id === id || this.isChildOf(subNote, id),
     );
   }
+
+  protected readonly routes = routes;
 }

@@ -1,1 +1,22 @@
-<p>show-note works!</p>
+@if (note) {
+  <div class="flex flex-col justify-start items-start p-4 size-full">
+    <input
+      type="text"
+      class="w-full text-xl font-bold focus:outline-none p-2"
+      [(ngModel)]="note.title"
+      placeholder="Title"
+      (ngModelChange)="onContentChange()"
+    />
+    <span class="divider my-2"></span>
+    <textarea
+      class="w-full h-full p-2 focus:outline-none resize-none"
+      [(ngModel)]="note.content"
+      placeholder="Start writing..."
+      (ngModelChange)="onContentChange()"
+    ></textarea>
+  </div>
+} @else {
+  <div class="flex justify-center items-center h-full">
+    <span>Loading note...</span>
+  </div>
+}

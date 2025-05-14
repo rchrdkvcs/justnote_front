@@ -1,4 +1,8 @@
-<aside class="size-full bg-base-200 p-4 flex flex-col gap-4" (dragover)="onDragOver($event)" (drop)="onDropToRoot($event)">
+<aside
+  class="size-full bg-base-200 p-4 flex flex-col gap-4"
+  (dragover)="onDragOver($event)"
+  (drop)="onDropToRoot($event)"
+>
   <h1 class="text-xl font-semibold">Mes Notes</h1>
 
   <ul class="menu w-full p-0">
@@ -11,18 +15,21 @@
               (dragstart)="onDragStart(note)"
               (dragover)="onDragOver($event)"
               (drop)="onDrop($event, note)"
-              [class.bg-base-300]="draggedNote?.id === note.id">
+              [class.bg-base-300]="draggedNote?.id === note.id"
+            >
               {{ note.title || "Sans titre" }}
             </summary>
             <ul>
               @for (subNote of note.subNotes; track subNote.id) {
                 <li>
                   <a
+                    routerLink="/notes/{{ note.id }}"
                     draggable="true"
                     (dragstart)="onDragStart(subNote)"
                     (dragover)="onDragOver($event)"
                     (drop)="onDrop($event, subNote)"
-                    [class.bg-base-300]="draggedNote?.id === subNote.id">
+                    [class.bg-base-300]="draggedNote?.id === subNote.id"
+                  >
                     {{ subNote.title || "Sans titre" }}
                   </a>
                 </li>
@@ -31,11 +38,13 @@
           </details>
         } @else {
           <a
+            routerLink="/notes/{{ note.id }}"
             draggable="true"
             (dragstart)="onDragStart(note)"
             (dragover)="onDragOver($event)"
             (drop)="onDrop($event, note)"
-            [class.bg-base-300]="draggedNote?.id === note.id">
+            [class.bg-base-300]="draggedNote?.id === note.id"
+          >
             {{ note.title || "Sans titre" }}
           </a>
         }
@@ -43,5 +52,7 @@
     }
   </ul>
 
-  <button class="btn btn-neutral btn-block mt-auto">Créer une note</button>
+  @if (isNoteDetailPage()) {
+    <app-add-note-btn class="btn-block mt-auto" />
+  }
 </aside>

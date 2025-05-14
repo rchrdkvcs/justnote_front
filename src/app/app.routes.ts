@@ -12,7 +12,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: 'notes/:slug',
+    path: 'notes/:id',
     component: ShowNoteComponent,
     canActivate: [authGuard],
   },
