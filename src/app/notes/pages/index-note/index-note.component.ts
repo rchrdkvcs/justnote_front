@@ -6,9 +6,9 @@ import { AuthService } from '../../../auth/services/auth.service';
 @Component({
   selector: 'app-home',
   imports: [SidebarComponent],
-  templateUrl: './home.component.html',
+  templateUrl: './index-note.component.html',
 })
-export class HomeComponent implements OnInit {
+export class IndexNoteComponent implements OnInit {
   user: any;
   notes: any;
 

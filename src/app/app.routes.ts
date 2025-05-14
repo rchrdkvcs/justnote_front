@@ -1,13 +1,19 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './notes/pages/index/home.component';
 import { LoginComponent } from './auth/pages/login/login.component';
 import { RegisterComponent } from './auth/pages/register/register.component';
 import { authGuard } from './auth/guards/auth.guard';
+import { IndexNoteComponent } from './notes/pages/index-note/index-note.component';
+import { ShowNoteComponent } from './notes/pages/show-note/show-note.component';
 
 export const routes: Routes = [
   {
-    path: '',
-    component: HomeComponent,
+    path: 'notes',
+    component: IndexNoteComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'notes/:slug',
+    component: ShowNoteComponent,
     canActivate: [authGuard],
   },
   {
@@ -17,5 +23,10 @@ export const routes: Routes = [
   {
     path: 'register',
     component: RegisterComponent,
+  },
+
+  {
+    path: '**',
+    redirectTo: 'notes',
   },
 ];
