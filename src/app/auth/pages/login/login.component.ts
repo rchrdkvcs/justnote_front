@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { HttpClient } from '@angular/common/http';
+import { routes } from '../../../app.routes';
 
 @Component({
   selector: 'app-login',
@@ -12,7 +14,7 @@ export class LoginComponent {
   private authService: AuthService;
   private router: Router;
 
-  constructor() {
+  constructor(private http: HttpClient) {
     this.authService = inject(AuthService);
     this.router = inject(Router);
   }
@@ -35,5 +37,13 @@ export class LoginComponent {
         },
       });
     }
+  }
+
+  onDiscordLogin() {
+    this.http
+      .get<{ url: string }>('http://localhost:3333/auth/discord')
+      .subscribe((response) => {
+        window.location.href = response.url;
+      });
   }
 }
