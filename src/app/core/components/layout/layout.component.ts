@@ -17,7 +17,7 @@ export class LayoutComponent implements OnInit {
   private readonly http = inject(HttpClient);
 
   user: User | null = null;
-  notes: Note[] | null = null;
+  notes: Note[] = [];
 
   ngOnInit() {
     this.user = this.authService.currentUser;
@@ -25,14 +25,14 @@ export class LayoutComponent implements OnInit {
   }
 
   getNotes() {
-    return this.http
+    this.http
       .get('http://localhost:3333/notes', {
         params: {
           userId: this.user?.id || '',
         },
       })
       .subscribe((response) => {
-        this.notes = response as unknown as Note[];
+        this.notes = response as Note[];
       });
   }
 

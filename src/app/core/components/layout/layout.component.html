@@ -6,9 +6,12 @@
       <app-logo customClass="h-5 w-fit" />
     </a>
 
-    <p class="font-semibold"></p>
+    <p class="font-semibold">Bienvenue {{ user?.userName }} !</p>
 
-    <button (click)="handleLogout()" class="btn btn-ghost btn-sm">
+    <button
+      (click)="handleLogout()"
+      class="btn btn-ghost hover:btn-error btn-sm"
+    >
       Déconnexion
     </button>
   </header>

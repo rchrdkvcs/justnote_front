@@ -53,12 +53,14 @@ export class AuthService {
   }
 
   register(
+    userName: string,
     email: string,
     password: string,
     passwordConfirmation: string,
   ): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.API_URL}/register`, {
+        userName,
         email,
         password,
         passwordConfirmation,

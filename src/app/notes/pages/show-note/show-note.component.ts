@@ -62,4 +62,17 @@ export class ShowNoteComponent implements OnInit {
         },
       });
   }
+
+  deleteNote() {
+    if (!this.noteId) return;
+
+    this.http.delete(`http://localhost:3333/notes/${this.noteId}`).subscribe({
+      next: () => {
+        this.router.navigate(['/notes']);
+      },
+      error: (error) => {
+        console.error('Error deleting note:', error);
+      },
+    });
+  }
 }
