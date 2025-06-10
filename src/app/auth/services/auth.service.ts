@@ -2,11 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
-
-interface User {
-  id: number;
-  email: string;
-}
+import User from '../../core/types/user_type';
 
 interface AuthResponse {
   token: {
@@ -35,16 +31,8 @@ export class AuthService {
     private router: Router,
   ) {}
 
-  get isAuthenticated$(): Observable<boolean> {
-    return this.isAuthenticatedSubject.asObservable();
-  }
-
   get isAuthenticated(): boolean {
     return this.isAuthenticatedSubject.value;
-  }
-
-  get currentUser$(): Observable<User | null> {
-    return this.currentUserSubject.asObservable();
   }
 
   get currentUser(): User | null {
@@ -88,6 +76,10 @@ export class AuthService {
   }
 
   logout(): void {
+    this.clearSession();
+  }
+
+  private clearSession(): void {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
     this.isAuthenticatedSubject.next(false);

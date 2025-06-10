@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { debounceTime, Subject } from 'rxjs';
+import Note from '../../../core/types/note_type';
 
 @Component({
   selector: 'app-show-note',
@@ -10,15 +11,13 @@ import { debounceTime, Subject } from 'rxjs';
   templateUrl: './show-note.component.html',
 })
 export class ShowNoteComponent implements OnInit {
-  note: any;
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
+
+  note: Note | null = null;
   noteId: string | null = null;
   private saveSubject = new Subject<void>();
-
-  constructor(
-    private http: HttpClient,
-    private router: Router,
-    private route: ActivatedRoute,
-  ) {}
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
@@ -37,7 +36,7 @@ export class ShowNoteComponent implements OnInit {
     return this.http
       .get(`http://localhost:3333/notes/${this.noteId}`)
       .subscribe((response) => {
-        this.note = response;
+        this.note = response as Note;
       });
   }
 
